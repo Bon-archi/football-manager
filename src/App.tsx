@@ -6,6 +6,10 @@ import GameScreen from './components/GameScreen'
 import JudgeScreen from './components/JudgeScreen'
 import RoundResultComponent from './components/RoundResult'
 import ResultScreen from './components/ResultScreen'
+import HomeScreen from './components/HomeScreen'
+import TicTacToe from './components/TicTacToe'
+
+type AppMode = 'home' | 'hartetoni' | 'tictactoe'
 
 function initialState(): GameState {
   return {
@@ -21,6 +25,7 @@ function initialState(): GameState {
 }
 
 export default function App() {
+  const [appMode, setAppMode] = useState<AppMode>('home')
   const [state, setState] = useState<GameState>(initialState)
 
   function startGame(players: [Player, Player], totalRounds: number) {
@@ -79,6 +84,7 @@ export default function App() {
 
   function newGame() {
     setState(initialState())
+    setAppMode('home')
   }
 
   const { phase, players, questions, currentQuestionIndex, currentAnswer, totalRounds, lastResult } = state
@@ -88,11 +94,22 @@ export default function App() {
 
   return (
     <div className="app">
-      {phase === 'setup' && (
+      {appMode === 'home' && (
+        <HomeScreen
+          onSelectHartetoni={() => setAppMode('hartetoni')}
+          onSelectTicTacToe={() => setAppMode('tictactoe')}
+        />
+      )}
+
+      {appMode === 'tictactoe' && (
+        <TicTacToe onBack={() => setAppMode('home')} />
+      )}
+
+      {appMode === 'hartetoni' && phase === 'setup' && (
         <SetupScreen onStart={startGame} />
       )}
 
-      {phase === 'playing' && currentQuestion && (
+      {appMode === 'hartetoni' && phase === 'playing' && currentQuestion && (
         <GameScreen
           currentPlayer={currentPlayer}
           question={currentQuestion}
@@ -102,7 +119,7 @@ export default function App() {
         />
       )}
 
-      {phase === 'judging' && currentQuestion && (
+      {appMode === 'hartetoni' && phase === 'judging' && currentQuestion && (
         <JudgeScreen
           judge={judgePlayer}
           answeringPlayer={currentPlayer}
@@ -112,7 +129,7 @@ export default function App() {
         />
       )}
 
-      {phase === 'round_result' && lastResult && (
+      {appMode === 'hartetoni' && phase === 'round_result' && lastResult && (
         <RoundResultComponent
           result={lastResult}
           playerName={players[lastResult.playerIndex].name}
@@ -120,11 +137,11 @@ export default function App() {
         />
       )}
 
-      {phase === 'gameover' && (
+      {appMode === 'hartetoni' && phase === 'gameover' && (
         <ResultScreen players={players} onNewGame={newGame} />
       )}
 
-      {(phase === 'playing' || phase === 'judging') && (
+      {appMode === 'hartetoni' && (phase === 'playing' || phase === 'judging') && (
         <div className="scoreboard-bar">
           <span className={`score-chip ${state.currentPlayerIndex === 0 ? 'active' : ''}`}>
             {players[0].name}: {players[0].score}
