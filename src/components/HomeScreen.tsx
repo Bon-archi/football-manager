@@ -1,9 +1,10 @@
 interface Props {
   onSelectHartetoni: () => void
   onSelectTicTacToe: () => void
+  onSelectFootballManager: () => void
 }
 
-export default function HomeScreen({ onSelectHartetoni, onSelectTicTacToe }: Props) {
+export default function HomeScreen({ onSelectHartetoni, onSelectTicTacToe, onSelectFootballManager }: Props) {
   return (
     <div className="screen home-screen">
       <h1 className="logo home-logo">🎮 משחקים</h1>
@@ -18,6 +19,11 @@ export default function HomeScreen({ onSelectHartetoni, onSelectTicTacToe }: Pro
           <span className="game-choice-icon">❌⭕</span>
           <span className="game-choice-name">איקס עיגול</span>
           <span className="game-choice-desc">שחק 3 ברצף נגד חבר</span>
+        </button>
+        <button className="game-choice-card" onClick={onSelectFootballManager}>
+          <span className="game-choice-icon">⚽</span>
+          <span className="game-choice-name">מנהל על</span>
+          <span className="game-choice-desc">נהל קבוצה בליגת העל הישראלית</span>
         </button>
       </div>
     </div>

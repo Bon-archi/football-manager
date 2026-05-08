@@ -8,8 +8,9 @@ import RoundResultComponent from './components/RoundResult'
 import ResultScreen from './components/ResultScreen'
 import HomeScreen from './components/HomeScreen'
 import TicTacToe from './components/TicTacToe'
+import FootballManager from './games/football-manager/FootballManager'
 
-type AppMode = 'home' | 'hartetoni' | 'tictactoe'
+type AppMode = 'home' | 'hartetoni' | 'tictactoe' | 'football-manager'
 
 function initialState(): GameState {
   return {
@@ -98,7 +99,12 @@ export default function App() {
         <HomeScreen
           onSelectHartetoni={() => setAppMode('hartetoni')}
           onSelectTicTacToe={() => setAppMode('tictactoe')}
+          onSelectFootballManager={() => setAppMode('football-manager')}
         />
+      )}
+
+      {appMode === 'football-manager' && (
+        <FootballManager onBack={() => setAppMode('home')} />
       )}
 
       {appMode === 'tictactoe' && (
